@@ -24,11 +24,14 @@
     }
   ],
   "entry": [
-    "python3 scripts/run_tests.py"
+    "../mncs-language/target/release/mncs test tests/native/loop_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/loop.json --format json",
+    "../mncs-language/target/release/mncs test tests/native/pid_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/pid.json --format json",
+    "../mncs-language/target/release/mncs test tests/native/plant_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/plant.json --format json",
+    "../mncs-language/target/release/mncs test tests/native/saturate_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/saturate.json --format json"
   ],
   "purpose": "Machine-native control and dynamical-systems infrastructure for MNCS: discrete controllers, plant models, saturation semantics, fixed-rate loop execution, and replayable verification, expressed natively in mncs-language.",
   "repository": "mncs-control",
   "schema_version": "mncs.project-view/1",
-  "source_identity": "sha256:4438cd8ae833a97909a16802a718e2481888e6d9bee0b33bdc8b12f5df2ffc47",
+  "source_identity": "sha256:e63099d205de5f8661797773690a06101c072f61bf9a6d8f7c0d70273a14c605",
   "structure": {}
 }

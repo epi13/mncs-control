@@ -1,7 +1,7 @@
 # Scientific verification
 
 Pinned by 18 native `mncs test` declarations (4/4 suites PASS via
-`scripts/run_tests.py`) and cross-checked by `tools/oracle_pid.py`
+`mncs test`) and cross-checked by `mncs-reference-studies/experimental/native-oracles/mncs-control/tools/oracle_pid.py`
 (exact `Fraction` arithmetic plus IEEE-754 bit checks, zero shared
 code). Dyadic trajectories assert exact `==`; no `approx` was needed
 in this slice.

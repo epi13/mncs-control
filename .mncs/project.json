@@ -1,7 +1,7 @@
 {
   "schema_version": "mncs-family.repository-manifest/v0alpha1",
   "repository": "mncs-control",
-  "revision": 1,
+  "revision": 2,
   "manifest_location": "in-repository",
   "authority": {"note": "Control owns feedback-control engineering (discrete controllers, plant models, saturation semantics, fixed-rate loop execution, replayable verification). Scalar arithmetic/clamp/approx consumed from mncs-numerics, never duplicated. Control of dynamical systems, not orchestration of MNCS subsystems; mncs-control-mcp is a separate workspace plane. Persists nothing, schedules nothing."},
   "contracts": {
@@ -11,7 +11,12 @@
     "consumes": [
       {"contract": "mncs-numerics.numeric-primitives", "envelope": {"op": "compatible-minor", "version": "1"}, "required": true, "evidence_refs": ["src/control/saturate.mncs"]}
     ],
-    "tests": [{"test": "control-tests", "covers": ["feedback-control"], "obligation": "self", "command": {"argv": ["python3", "scripts/run_tests.py"], "timeout_seconds": 300}}]
+    "tests": [
+      {"test": "control-loop", "covers": ["feedback-control"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/loop_tests.mncs", "--library", "src", "--library", "../mncs-numerics/src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/loop.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "control-pid", "covers": ["feedback-control"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/pid_tests.mncs", "--library", "src", "--library", "../mncs-numerics/src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/pid.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "control-plant", "covers": ["feedback-control"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/plant_tests.mncs", "--library", "src", "--library", "../mncs-numerics/src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/plant.json", "--format", "json"], "timeout_seconds": 300}},
+      {"test": "control-saturate", "covers": ["feedback-control"], "obligation": "self", "command": {"argv": ["../mncs-language/target/release/mncs", "test", "tests/native/saturate_tests.mncs", "--library", "src", "--library", "../mncs-numerics/src", "--library", "../mncs-test/native", "--library", "../mncs-stdlib/library", "--result", "target/saturate.json", "--format", "json"], "timeout_seconds": 300}}
+    ]
   }
 ,
   "projection_inventory": ".mncs/projections.json",
