@@ -6,19 +6,19 @@
 Machine-native control and dynamical-systems infrastructure for MNCS: discrete controllers, plant models, saturation semantics, fixed-rate loop execution, and replayable verification, expressed natively in mncs-language.
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/loop_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/loop.json --format json
+bin/mncs-control loop --result target/loop.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/pid_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/pid.json --format json
+bin/mncs-control pid --result target/pid.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/plant_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/plant.json --format json
+bin/mncs-control plant --result target/plant.json --format json
 ```
 
 ```bash
-../mncs-language/target/release/mncs test tests/native/saturate_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/saturate.json --format json
+bin/mncs-control saturate --result target/saturate.json --format json
 ```
 
 Declared capabilities (declarations do not establish execution health):
@@ -111,5 +111,9 @@ proved here is bounded deterministic per-sample work plus replay.
 - `evidence/control-capabilities.json` — machine-readable capability record
 
 ## Running the suites
+
+Install `mncs-gen10` on PATH. Place `mncs-numerics`, `mncs-test`, `mncs-stdlib` beside this checkout, including when using a linked worktree. The [CI workflow](.github/workflows/ci.yml) pins the versions.
+
+For text output on Linux, run `bin/mncs-control loop --format text`. On Windows use `mncs-gen10.exe run-launcher bin/mncs-control loop --format text`.
 
 Run each command in the project entry above from the repository root. Each suite writes its own JSON result under `target/`. Independent checks in `mncs-reference-studies/experimental/native-oracles/mncs-control/` run separately.

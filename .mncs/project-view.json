@@ -24,14 +24,14 @@
     }
   ],
   "entry": [
-    "../mncs-language/target/release/mncs test tests/native/loop_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/loop.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/pid_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/pid.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/plant_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/plant.json --format json",
-    "../mncs-language/target/release/mncs test tests/native/saturate_tests.mncs --library src --library ../mncs-numerics/src --library ../mncs-test/native --library ../mncs-stdlib/library --result target/saturate.json --format json"
+    "bin/mncs-control loop --result target/loop.json --format json",
+    "bin/mncs-control pid --result target/pid.json --format json",
+    "bin/mncs-control plant --result target/plant.json --format json",
+    "bin/mncs-control saturate --result target/saturate.json --format json"
   ],
   "purpose": "Machine-native control and dynamical-systems infrastructure for MNCS: discrete controllers, plant models, saturation semantics, fixed-rate loop execution, and replayable verification, expressed natively in mncs-language.",
   "repository": "mncs-control",
   "schema_version": "mncs.project-view/1",
-  "source_identity": "sha256:e63099d205de5f8661797773690a06101c072f61bf9a6d8f7c0d70273a14c605",
+  "source_identity": "sha256:316c46cf7269ac22a0256e4601dfe79bfbd911a55fd030d0d2f4d07310cd8b0e",
   "structure": {}
 }
